@@ -1,0 +1,81 @@
+/* ==UserStyle==
+@name         OmiCX Mobifone - tuỳ chỉnh giao diện
+@namespace    mobifone.omicx.vn
+@version      1.0.0
+@description  Tắt toast, tô tin chưa đọc, tự ẩn thanh tab/Hành trình, chỉnh khung chat
+==/UserStyle== */
+
+@-moz-document domain("mobifone.omicx.vn") {
+
+.ii-row:has(.ii-unread-dot) {
+  background: #ffb3b3 !important;
+}
+.ii-row:has(.ii-unread-dot):hover {
+  background: #ff9999 !important;
+}
+.ii-row--active:has(.ii-unread-dot) {
+  background: #ffa6a6 !important;
+}
+.ii-unread-dot {
+  background: #e53935 !important;
+}
+
+/* Tắt toàn bộ toast thông báo */
+p-toast,
+.p-toast {
+  display: none !important;
+}
+
+/* Khung nhập chat: kéo góc dưới phải để chỉnh chiều cao */
+.cv-composer-input {
+  min-height: 50px !important;
+  max-height: 60vh !important;
+  resize: vertical !important;
+  overflow: auto !important;
+}
+/* Làm góc kéo dễ thấy hơn (Chrome/Edge) */
+.cv-composer-input::-webkit-resizer {
+  background: linear-gradient(135deg, transparent 50%, #90caf9 50%);
+  border-radius: 0 0 4px 0;
+}
+
+/* ===== Thanh tab + Hành trình: ẩn hẳn, rê chuột vào phần tên thì hiện ===== */
+app-aw-interaction-panel .ip-tabs-row,
+app-aw-interaction-panel .cv-metabar {
+  max-height: 0;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+  transition:
+    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
+    margin .35s cubic-bezier(.4, 0, .2, 1) .3s;
+}
+/* Bù khoảng hở 12px của khung chat khi Hành trình đang ẩn */
+app-aw-interaction-panel .cv-metabar {
+  margin-bottom: -12px;
+}
+app-aw-interaction-panel .ip-tabs-row > *,
+app-aw-interaction-panel .cv-metabar > * {
+  opacity: 0;
+  transition: opacity .2s ease .3s;
+}
+
+/* Rê chuột vào phần tên / thanh tab / Hành trình, hoặc đang mở Hành trình → hiện */
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .ip-tabs-row {
+  max-height: 48px;
+  border-bottom: 1px solid #eef1f4 !important;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .cv-metabar {
+  max-height: 36px;
+  margin-bottom: 0;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) {
+  overflow: visible !important;
+  transition-delay: 0s;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) > * {
+  opacity: 1;
+  transition-delay: .08s;
+}
+
+}
