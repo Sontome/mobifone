@@ -79,3 +79,100 @@ app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .c
 }
 
 }
+/* ===== Thanh tiêu đề Tiếp nhận tương tác: ẩn, rê chuột vào thanh trên cùng thì hiện ===== */
+.aw-header:not(.aw-header--collapsed) {
+  max-height: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  border-bottom: none !important;
+  transition:
+    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
+    padding .35s cubic-bezier(.4, 0, .2, 1) .3s;
+}
+.aw-header:not(.aw-header--collapsed) > * {
+  opacity: 0;
+  transition: opacity .2s ease .3s;
+}
+
+/* Rê chuột vào thanh trên cùng / chính thanh này, hoặc đang mở popup lọc/soạn thư → hiện */
+.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) {
+  max-height: 140px;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  overflow: visible !important;
+  border-bottom: 1px solid var(--omi-border-input) !important;
+  transition-delay: 0s;
+}
+.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) > * {
+  opacity: 1;
+  transition-delay: .08s;
+}
+/* ===== Navbar trên cùng: thu thành dải mỏng, chỉ giữ icon ===== */
+navbar-cmp .navbar {
+  min-height: 0 !important;
+  height: 40px !important;
+  padding: 0 8px !important;
+}
+navbar-cmp .container-fluid {
+  height: 40px;
+  flex-wrap: nowrap !important;
+}
+
+/* Bỏ tiêu đề "Tiếp Nhận Tương Tác" */
+navbar-cmp .navbar-brand {
+  display: none !important;
+}
+
+/* Nút mở menu trái nhỏ lại */
+navbar-cmp .navbar-wrapper .p-button-icon-only {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+}
+
+/* Các mục bên phải: chỉ còn icon */
+navbar-cmp .navbar-nav {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 4px;
+}
+navbar-cmp .navbar-nav .nav-link {
+  display: flex !important;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px !important;
+}
+navbar-cmp .navbar-nav .nav-link i {
+  position: static !important;
+  font-size: 18px !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+navbar-cmp .navbar-nav .nav-link p {
+  margin: 0 !important;
+}
+navbar-cmp .navbar-nav .nav-link p span {
+  display: none !important;   /* ẩn chữ Sẵn sàng / giờ / Chưa kết nối / email */
+}
+navbar-cmp .badge {
+  font-size: 9px !important;
+  padding: 2px 4px !important;
+}
+
+/* Mục tài khoản (email): thay bằng icon người dùng */
+navbar-cmp .navbar-nav > li.dropdown > .nav-link p::before {
+  font-family: "primeicons";
+  content: "\e939";            /* pi-user */
+  font-size: 18px;
+}
+
+/* Đẩy phần nội dung lên sát dải navbar 40px */
+.main-panel > .content {
+  margin-top: 40px !important;
+  padding-top: 0 !important;
+}
+app-agent-workspace {
+  display: block;
+  height: calc(100vh - 40px) !important;
+}
