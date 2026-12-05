@@ -1,8 +1,8 @@
 /* ==UserStyle==
 @name         OmiCX Mobifone - tuỳ chỉnh giao diện
 @namespace    mobifone.omicx.vn
-@version      1.1.0
-@description  Tắt toast, tô tin chưa đọc, navbar mỏng, tự ẩn thanh tiêu đề/tab/Hành trình, chỉnh khung chat
+@version      1.2.0
+@description  Tắt toast, tô tin chưa đọc, navbar mỏng, tự ẩn thanh tiêu đề/tab/Hành trình/thanh phải, chỉnh khung chat
 ==/UserStyle== */
 
 @-moz-document domain("mobifone.omicx.vn") {
@@ -39,11 +39,31 @@ p-toast,
   border-radius: 0 0 4px 0;
 }
 
+/* ===== Bố cục: nội dung chính chiếm toàn bộ chiều ngang ===== */
+.wrapper {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.main-panel {
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+}
+
 /* ===== Navbar trên cùng: dải mỏng 40px, chỉ giữ icon ===== */
 navbar-cmp .navbar {
   min-height: 0 !important;
   height: 40px !important;
   padding: 0 8px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
 }
 navbar-cmp .container-fluid {
   height: 40px;
@@ -163,8 +183,8 @@ app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .c
   opacity: 1;
   transition-delay: .08s;
 }
+
 /* ===== Thanh icon bên phải: ẩn, đưa chuột ra mép phải thì hiện ===== */
-/* Vùng cảm ứng 8px sát mép phải */
 right-menu::before {
   content: "";
   position: fixed;
@@ -194,8 +214,4 @@ right-menu:hover .right-menu-wrapper {
   transition-delay: 0s;
 }
 
-/* Nội dung chính chiếm luôn phần 65px của thanh phải */
-.main-panel {
-  width: 100% !important;
-}
 }
