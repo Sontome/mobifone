@@ -1,12 +1,13 @@
 /* ==UserStyle==
 @name         OmiCX Mobifone - tuỳ chỉnh giao diện
 @namespace    mobifone.omicx.vn
-@version      1.0.0
-@description  Tắt toast, tô tin chưa đọc, tự ẩn thanh tab/Hành trình, chỉnh khung chat
+@version      1.1.0
+@description  Tắt toast, tô tin chưa đọc, navbar mỏng, tự ẩn thanh tiêu đề/tab/Hành trình, chỉnh khung chat
 ==/UserStyle== */
 
 @-moz-document domain("mobifone.omicx.vn") {
 
+/* ===== Tô màu tương tác chưa đọc ===== */
 .ii-row:has(.ii-unread-dot) {
   background: #ffb3b3 !important;
 }
@@ -20,95 +21,25 @@
   background: #e53935 !important;
 }
 
-/* Tắt toàn bộ toast thông báo */
+/* ===== Tắt toàn bộ toast thông báo ===== */
 p-toast,
 .p-toast {
   display: none !important;
 }
 
-/* Khung nhập chat: kéo góc dưới phải để chỉnh chiều cao */
+/* ===== Khung nhập chat: kéo góc dưới phải để chỉnh chiều cao ===== */
 .cv-composer-input {
   min-height: 50px !important;
   max-height: 60vh !important;
   resize: vertical !important;
   overflow: auto !important;
 }
-/* Làm góc kéo dễ thấy hơn (Chrome/Edge) */
 .cv-composer-input::-webkit-resizer {
   background: linear-gradient(135deg, transparent 50%, #90caf9 50%);
   border-radius: 0 0 4px 0;
 }
 
-/* ===== Thanh tab + Hành trình: ẩn hẳn, rê chuột vào phần tên thì hiện ===== */
-app-aw-interaction-panel .ip-tabs-row,
-app-aw-interaction-panel .cv-metabar {
-  max-height: 0;
-  min-height: 0 !important;
-  overflow: hidden !important;
-  border: none !important;
-  transition:
-    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
-    margin .35s cubic-bezier(.4, 0, .2, 1) .3s;
-}
-/* Bù khoảng hở 12px của khung chat khi Hành trình đang ẩn */
-app-aw-interaction-panel .cv-metabar {
-  margin-bottom: -12px;
-}
-app-aw-interaction-panel .ip-tabs-row > *,
-app-aw-interaction-panel .cv-metabar > * {
-  opacity: 0;
-  transition: opacity .2s ease .3s;
-}
-
-/* Rê chuột vào phần tên / thanh tab / Hành trình, hoặc đang mở Hành trình → hiện */
-app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .ip-tabs-row {
-  max-height: 48px;
-  border-bottom: 1px solid #eef1f4 !important;
-}
-app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .cv-metabar {
-  max-height: 36px;
-  margin-bottom: 0;
-}
-app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) {
-  overflow: visible !important;
-  transition-delay: 0s;
-}
-app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) > * {
-  opacity: 1;
-  transition-delay: .08s;
-}
-
-}
-/* ===== Thanh tiêu đề Tiếp nhận tương tác: ẩn, rê chuột vào thanh trên cùng thì hiện ===== */
-.aw-header:not(.aw-header--collapsed) {
-  max-height: 0;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  overflow: hidden !important;
-  border-bottom: none !important;
-  transition:
-    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
-    padding .35s cubic-bezier(.4, 0, .2, 1) .3s;
-}
-.aw-header:not(.aw-header--collapsed) > * {
-  opacity: 0;
-  transition: opacity .2s ease .3s;
-}
-
-/* Rê chuột vào thanh trên cùng / chính thanh này, hoặc đang mở popup lọc/soạn thư → hiện */
-.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) {
-  max-height: 140px;
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
-  overflow: visible !important;
-  border-bottom: 1px solid var(--omi-border-input) !important;
-  transition-delay: 0s;
-}
-.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) > * {
-  opacity: 1;
-  transition-delay: .08s;
-}
-/* ===== Navbar trên cùng: thu thành dải mỏng, chỉ giữ icon ===== */
+/* ===== Navbar trên cùng: dải mỏng 40px, chỉ giữ icon ===== */
 navbar-cmp .navbar {
   min-height: 0 !important;
   height: 40px !important;
@@ -118,20 +49,14 @@ navbar-cmp .container-fluid {
   height: 40px;
   flex-wrap: nowrap !important;
 }
-
-/* Bỏ tiêu đề "Tiếp Nhận Tương Tác" */
 navbar-cmp .navbar-brand {
   display: none !important;
 }
-
-/* Nút mở menu trái nhỏ lại */
 navbar-cmp .navbar-wrapper .p-button-icon-only {
   width: 30px !important;
   height: 30px !important;
   padding: 0 !important;
 }
-
-/* Các mục bên phải: chỉ còn icon */
 navbar-cmp .navbar-nav {
   flex-direction: row !important;
   align-items: center;
@@ -153,21 +78,19 @@ navbar-cmp .navbar-nav .nav-link p {
   margin: 0 !important;
 }
 navbar-cmp .navbar-nav .nav-link p span {
-  display: none !important;   /* ẩn chữ Sẵn sàng / giờ / Chưa kết nối / email */
+  display: none !important;
 }
 navbar-cmp .badge {
   font-size: 9px !important;
   padding: 2px 4px !important;
 }
-
-/* Mục tài khoản (email): thay bằng icon người dùng */
 navbar-cmp .navbar-nav > li.dropdown > .nav-link p::before {
   font-family: "primeicons";
-  content: "\e939";            /* pi-user */
+  content: "\e939";            /* icon pi-user thay cho email */
   font-size: 18px;
 }
 
-/* Đẩy phần nội dung lên sát dải navbar 40px */
+/* Đẩy nội dung lên sát navbar */
 .main-panel > .content {
   margin-top: 40px !important;
   padding-top: 0 !important;
@@ -175,4 +98,70 @@ navbar-cmp .navbar-nav > li.dropdown > .nav-link p::before {
 app-agent-workspace {
   display: block;
   height: calc(100vh - 40px) !important;
+}
+
+/* ===== Thanh tiêu đề Tiếp nhận tương tác: ẩn, rê chuột vào navbar thì hiện ===== */
+.aw-header:not(.aw-header--collapsed) {
+  max-height: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  border-bottom: none !important;
+  transition:
+    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
+    padding .35s cubic-bezier(.4, 0, .2, 1) .3s;
+}
+.aw-header:not(.aw-header--collapsed) > * {
+  opacity: 0;
+  transition: opacity .2s ease .3s;
+}
+.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) {
+  max-height: 140px;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  overflow: visible !important;
+  border-bottom: 1px solid var(--omi-border-input) !important;
+  transition-delay: 0s;
+}
+.main-panel:has(navbar-cmp:hover, .aw-header:hover, .aw-filter-backdrop, .aw-pop-backdrop) .aw-header:not(.aw-header--collapsed) > * {
+  opacity: 1;
+  transition-delay: .08s;
+}
+
+/* ===== Thanh tab + Hành trình: ẩn, rê chuột vào phần tên KH thì hiện ===== */
+app-aw-interaction-panel .ip-tabs-row,
+app-aw-interaction-panel .cv-metabar {
+  max-height: 0;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+  transition:
+    max-height .35s cubic-bezier(.4, 0, .2, 1) .3s,
+    margin .35s cubic-bezier(.4, 0, .2, 1) .3s;
+}
+app-aw-interaction-panel .cv-metabar {
+  margin-bottom: -12px;
+}
+app-aw-interaction-panel .ip-tabs-row > *,
+app-aw-interaction-panel .cv-metabar > * {
+  opacity: 0;
+  transition: opacity .2s ease .3s;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .ip-tabs-row {
+  max-height: 48px;
+  border-bottom: 1px solid #eef1f4 !important;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) .cv-metabar {
+  max-height: 36px;
+  margin-bottom: 0;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) {
+  overflow: visible !important;
+  transition-delay: 0s;
+}
+app-aw-interaction-panel:has(app-aw-channel-header:hover, .ip-tabs-row:hover, .cv-metabar:hover, .cv-metabtn--on) :is(.ip-tabs-row, .cv-metabar) > * {
+  opacity: 1;
+  transition-delay: .08s;
+}
+
 }
